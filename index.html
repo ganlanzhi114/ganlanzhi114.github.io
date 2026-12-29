@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能发展史与典型应用综述 - 人工智能导论作业</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+    line-height: 1.8;
+    color: #1f2937;
+    background: #f8fafc;
+  }
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0 0 10px; font-size: 28px; }
+  header p { margin: 0; opacity: .95; }
+  section {
+    background: #fff;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  h2 {
+    color: #1d4ed8;
+    border-left: 5px solid #1d4ed8;
+    padding-left: 12px;
+    margin-top: 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card { background: #f1f5f9; padding: 14px; border-radius: 10px; }
+  .card h3 { margin: 0 0 8px; color: #0f172a; font-size: 16px; }
+  footer { text-align: center; color: #64748b; font-size: 14px; margin: 28px 0 10px; }
+  ul { padding-left: 22px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>人工智能发展史与典型应用综述</h1>
+  <p>课程：人工智能导论 ｜ 姓名：王同辉 ｜ 学号：2026741221</p>
+</header>
+
+<section>
+  <h2>一、人工智能的定义</h2>
+  <p>人工智能（Artificial Intelligence，简称 AI）是研究如何使计算机系统模拟、延伸和扩展人类智能的学科，涉及机器学习、自然语言处理、计算机视觉、知识推理与智能决策等方向。其核心目标是让机器具备感知、理解、推理、学习和决策能力。</p>
+</section>
+
+<section>
+  <h2>二、人工智能发展历程</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>阶段</th>
+        <th>时间</th>
+        <th>代表事件/技术</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>孕育期</td>
+        <td>1940s–1955</td>
+        <td>图灵测试、人工神经网络雏形</td>
+      </tr>
+      <tr>
+        <td>诞生与第一次热潮</td>
+        <td>1956–1970s</td>
+        <td>达特茅斯会议、符号主义、早期专家系统</td>
+      </tr>
+      <tr>
+        <td>专家系统与第二次热潮</td>
+        <td>1980s</td>
+        <td>专家系统商业化、知识工程</td>
+      </tr>
+      <tr>
+        <td>机器学习与深度学习崛起</td>
+        <td>2000s–至今</td>
+        <td>深度学习、ImageNet、AlphaGo、大语言模型</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>三、核心技术分支</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>机器学习</h3>
+      <p>从数据中学习规律，包括监督学习、无监督学习和强化学习。</p>
+    </div>
+    <div class="card">
+      <h3>计算机视觉</h3>
+      <p>让机器理解图像和视频，如图像分类、目标检测、人脸识别。</p>
+    </div>
+    <div class="card">
+      <h3>自然语言处理</h3>
+      <p>让机器理解和生成人类语言，如机器翻译、问答系统、大语言模型。</p>
+    </div>
+    <div class="card">
+      <h3>智能机器人</h3>
+      <p>结合感知、规划与控制，实现自主移动和操作。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>四、典型应用场景</h2>
+  <ul>
+    <li><strong>医疗健康：</strong>医学影像辅助诊断、药物研发、健康风险预测。</li>
+    <li><strong>交通出行：</strong>自动驾驶、智能交通调度、路径规划。</li>
+    <li><strong>互联网服务：</strong>个性化推荐、智能搜索、语音助手。</li>
+    <li><strong>教育领域：</strong>智能答疑、学习路径推荐、自动批改。</li>
+    <li><strong>工业制造：</strong>视觉质检、预测性维护、智能排产。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>五、AI 面临的挑战与伦理问题</h2>
+  <ul>
+    <li><strong>数据与隐私：</strong>训练数据可能包含个人隐私，需要合规使用。</li>
+    <li><strong>算法偏见：</strong>数据偏差可能导致不公平的预测结果。</li>
+    <li><strong>可解释性：</strong>深度学习模型常被视为“黑箱”，决策依据不透明。</li>
+    <li><strong>就业与社会影响：</strong>自动化可能改变部分岗位结构。</li>
+    <li><strong>安全与责任：</strong>需要明确 AI 系统的责任边界与安全规范。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>六、总结与体会</h2>
+  <p>通过本次课程与资料整理，我认识到人工智能并不是单一技术，而是由数据、算法和算力共同驱动的交叉学科。未来 AI 的发展既要追求技术进步，也要重视伦理规范与安全可控。作为学习者，应打牢数学与编程基础，并保持对技术应用的理性思考。</p>
+</section>
+
+<section>
+  <h2>七、参考资料</h2>
+  <ul>
+    <li>《人工智能导论》课程讲义</li>
+    <li>Stuart Russell, Peter Norvig. Artificial Intelligence: A Modern Approach</li>
+    <li>公开技术文档与科普资料</li>
+  </ul>
+</section>
+
+<footer>© 2026 人工智能导论课程作业 · 由 GitHub Pages 托管</footer>
+
+</body>
+</html>
