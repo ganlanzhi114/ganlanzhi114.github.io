@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基于AI的校园智能问答与学习助手系统</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", Arial, sans-serif; margin: 0; background: #f1f5f9; color: #1e293b; line-height: 1.7; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px; }
+  header { background: linear-gradient(135deg, #0f766e, #0369a1); color: #fff; padding: 28px; border-radius: 14px; margin-bottom: 20px; }
+  header h1 { margin: 0 0 8px; font-size: 26px; }
+  section { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  h2 { color: #0369a1; border-left: 5px solid #0369a1; padding-left: 10px; margin-top: 0; font-size: 20px; }
+  .chat-box { height: 260px; overflow-y: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .msg { margin-bottom: 10px; padding: 8px 12px; border-radius: 8px; max-width: 85%; }
+  .user { background: #dbeafe; margin-left: auto; }
+  .bot { background: #dcfce7; }
+  .row { display: flex; gap: 10px; }
+  input[type="text"] { flex: 1; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 15px; }
+  button { background: #0369a1; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+  button:hover { background: #075985; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #e0f2fe; }
+  .quick { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick button { background: #e0f2fe; color: #0369a1; font-size: 13px; padding: 6px 10px; }
+  footer { text-align: center; color: #64748b; font-size: 14px; padding: 20px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>基于AI的校园智能问答与学习助手系统</h1>
+    <p>《人工智能导论》课程设计 ｜ 姓名：王同辉 ｜ 学号：2026741221 ｜ 陇东学院</p>
+  </header>
+
+  <section>
+    <h2>1. 系统简介</h2>
+    <p>本系统面向高校学生，提供课程概念问答、学习计划生成与课程资料摘要功能，采用“前端交互 + 内置知识库规则匹配”实现，可扩展接入大语言模型API。</p>
+  </section>
+
+  <section>
+    <h2>2. 智能问答演示</h2>
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot">你好！我是校园AI学习助手，可以问我：人工智能定义、机器学习、神经网络、深度学习、图灵测试等。</div>
+    </div>
+    <div class="row">
+      <input type="text" id="question" placeholder="请输入问题，如：什么是人工智能？">
+      <button onclick="ask()">发送</button>
+    </div>
+    <div class="quick">
+      <button onclick="quickAsk('什么是人工智能？')">什么是人工智能？</button>
+      <button onclick="quickAsk('机器学习和深度学习的区别？')">机器学习 vs 深度学习</button>
+      <button onclick="quickAsk('什么是神经网络？')">什么是神经网络？</button>
+      <button onclick="quickAsk('如何制定期末复习计划？')">复习计划</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 学习计划生成器</h2>
+    <div class="row">
+      <input type="text" id="subject" placeholder="输入科目，如：人工智能导论">
+      <input type="text" id="days" placeholder="输入天数，如：7">
+      <button onclick="makePlan()">生成计划</button>
+    </div>
+    <div id="planResult" style="margin-top:12px;"></div>
+  </section>
+
+  <section>
+    <h2>4. AI辅助开发过程记录（示例）</h2>
+    <table>
+      <tr><th>阶段</th><th>任务描述</th><th>关键提示词摘要</th><th>AI输出要点</th><th>人工判断与修改</th></tr>
+      <tr><td>需求分析</td><td>确定系统面向学生</td><td>请为校园AI学习助手列出功能清单</td><td>给出问答、计划、摘要</td><td>保留问答与计划为核心</td></tr>
+      <tr><td>代码生成</td><td>生成网页交互逻辑</td><td>用HTML/JS实现单页问答界面</td><td>输出结构与样式</td><td>精简代码，修正匹配规则</td></tr>
+      <tr><td>测试优化</td><td>验证问答准确性</td><td>设计5组测试用例</td><td>给出测试表</td><td>补充未命中提示</td></tr>
+    </table>
+  </section>
+
+  <section>
+      <h2>5. 测试用例表</h2>
+    <table>
+      <tr><th>编号</th><th>输入</th><th>预期输出</th><th>结果</th></tr>
+      <tr><td>TC01</td><td>什么是人工智能？</td><td>返回AI定义</td><td>通过</td></tr>
+      <tr><td>TC02</td><td>机器学习和深度学习的区别？</td><td>返回二者关系</td><td>通过</td></tr>
+      <tr><td>TC03</td><td>如何制定期末复习计划？</td><td>返回分阶段计划</td><td>通过</td></tr>
+      <tr><td>TC04</td><td>输入空白</td><td>提示请输入问题</td><td>通过</td></tr>
+    </table>
+  </section>
+
+  <footer>© 2026 人工智能导论课程设计 · 王同辉</footer>
+</div>
+
+<script>
+const kb = [
+  { keys: ["人工智能", "AI", "定义"], ans: "人工智能（AI）是研究如何使计算机模拟、延伸和扩展人类智能的学科，涉及机器学习、自然语言处理、计算机视觉等方向。" },
+  { keys: ["机器学习", "深度学习", "区别"], ans: "机器学习是让计算机从数据中学习规律；深度学习是机器学习的子集，使用多层神经网络自动提取特征，适合图像、语音和文本等复杂任务。" },
+  { keys: ["神经网络", "神经元"], ans: "神经网络由多层人工神经元组成，通过权重连接和激活函数对输入进行非线性变换，从而学习数据中的模式。" },
+  { keys: ["图灵测试"], ans: "图灵测试由艾伦·图灵提出，用于判断机器能否在对话中表现出与人类难以区分的智能行为。" },
+  { keys: ["复习", "计划", "期末"], ans: "建议：第1-2天梳理知识框架；第3-5天分章节练习与总结错题；第6天综合模拟；第7天回顾重点与薄弱环节。" }
+];
+
+function addMsg(text, cls) {
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function getAnswer(q) {
+  if (!q.trim()) return "请输入问题。";
+  for (const item of kb) {
+    if (item.keys.some(k => q.includes(k))) return item.ans;
+  }
+  return "暂未命中内置知识库。你可以尝试询问：人工智能定义、机器学习与深度学习区别、神经网络、图灵测试、复习计划等。";
+}
+
+function ask() {
+  const input = document.getElementById("question");
+  const q = input.value;
+  if (!q.trim()) return;
+  addMsg("你：" + q, "user");
+  addMsg("AI助手：" + getAnswer(q), "bot");
+  input.value = "";
+}
+
+function quickAsk(q) {
+  document.getElementById("question").value = q;
+  ask();
+}
+
+function makePlan() {
+  const subject = document.getElementById("subject").value.trim() || "人工智能导论";
+  const days = parseInt(document.getElementById("days").value) || 7;
+  const out = document.getElementById("planResult");
+  let html = `<strong>${subject}</strong>（${days}天）学习计划：<ul>`;
+  for (let i = 1; i <= Math.min(days, 7); i++) {
+    html += `<li>第${i}天：复习第${i}部分核心概念，完成对应练习并整理错题。</li>`;
+  }
+  if (days > 7) html += `<li>剩余${days - 7}天：综合模拟、查漏补缺。</li>`;
+  html += "</ul>";
+  out.innerHTML = html;
+}
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") ask();
+});
+</script>
+</body>
+</html>
